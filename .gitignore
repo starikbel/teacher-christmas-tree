@@ -1,3 +1,4 @@
-tree.db
-__pycache__/
+node_modules/
+.wrangler/
 .env
+*.db
