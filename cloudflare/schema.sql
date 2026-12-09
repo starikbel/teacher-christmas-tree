@@ -2,4 +2,5 @@ CREATE TABLE IF NOT EXISTS teachers (id INTEGER PRIMARY KEY AUTOINCREMENT, name 
 CREATE TABLE IF NOT EXISTS votes (teacher_id INTEGER NOT NULL, voter TEXT NOT NULL, PRIMARY KEY (teacher_id, voter), FOREIGN KEY (teacher_id) REFERENCES teachers(id) ON DELETE CASCADE);
 CREATE TABLE IF NOT EXISTS images (id TEXT PRIMARY KEY, mime TEXT NOT NULL, data BLOB NOT NULL);
 CREATE TABLE IF NOT EXISTS login_attempts (ip TEXT PRIMARY KEY, attempts INTEGER NOT NULL, until INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 INSERT INTO teachers (name,subject,images,position) SELECT 'Анна Сергеевна','Математика','/example.png',0 WHERE NOT EXISTS (SELECT 1 FROM teachers);
