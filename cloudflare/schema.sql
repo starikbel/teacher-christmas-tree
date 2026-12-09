@@ -4,3 +4,11 @@ CREATE TABLE IF NOT EXISTS images (id TEXT PRIMARY KEY, mime TEXT NOT NULL, data
 CREATE TABLE IF NOT EXISTS login_attempts (ip TEXT PRIMARY KEY, attempts INTEGER NOT NULL, until INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 INSERT INTO teachers (name,subject,images,position) SELECT 'Анна Сергеевна','Математика','/example.png',0 WHERE NOT EXISTS (SELECT 1 FROM teachers);
+CREATE TABLE IF NOT EXISTS teacher_videos (
+ teacher_id INTEGER PRIMARY KEY REFERENCES teachers(id) ON DELETE CASCADE,
+ mime TEXT NOT NULL,
+ data BLOB NOT NULL,
+ crop_x REAL NOT NULL DEFAULT 50,
+ crop_y REAL NOT NULL DEFAULT 50,
+ crop_zoom REAL NOT NULL DEFAULT 1
+);
