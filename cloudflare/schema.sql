@@ -16,3 +16,7 @@ CREATE TABLE IF NOT EXISTS rarity_videos (teacher_id INTEGER NOT NULL REFERENCES
 CREATE TABLE IF NOT EXISTS migration_history (id TEXT PRIMARY KEY);
 CREATE TABLE IF NOT EXISTS advent_days (day INTEGER PRIMARY KEY CHECK(day BETWEEN 1 AND 31), text TEXT NOT NULL DEFAULT '', mime TEXT, data BLOB);
 CREATE TABLE IF NOT EXISTS advent_media_tail (day INTEGER PRIMARY KEY, data BLOB NOT NULL);
+CREATE TABLE IF NOT EXISTS visitor_presence (visitor TEXT PRIMARY KEY, name TEXT NOT NULL, last_seen INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS visitor_presence_seen ON visitor_presence(last_seen);
+CREATE TABLE IF NOT EXISTS vote_activity (teacher_id INTEGER NOT NULL, voter TEXT NOT NULL, name TEXT NOT NULL, created INTEGER NOT NULL, PRIMARY KEY(teacher_id,voter));
+CREATE INDEX IF NOT EXISTS vote_activity_created ON vote_activity(created);
