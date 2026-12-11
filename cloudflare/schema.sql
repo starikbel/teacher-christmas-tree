@@ -20,3 +20,6 @@ CREATE TABLE IF NOT EXISTS visitor_presence (visitor TEXT PRIMARY KEY, name TEXT
 CREATE INDEX IF NOT EXISTS visitor_presence_seen ON visitor_presence(last_seen);
 CREATE TABLE IF NOT EXISTS vote_activity (teacher_id INTEGER NOT NULL, voter TEXT NOT NULL, name TEXT NOT NULL, created INTEGER NOT NULL, PRIMARY KEY(teacher_id,voter));
 CREATE INDEX IF NOT EXISTS vote_activity_created ON vote_activity(created);
+CREATE TABLE IF NOT EXISTS focus_videos (image_id TEXT PRIMARY KEY, mime TEXT NOT NULL, data BLOB NOT NULL, crop_x REAL NOT NULL, crop_y REAL NOT NULL, crop_zoom REAL NOT NULL, muted INTEGER NOT NULL DEFAULT 0, updated INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS focus_video_tail (image_id TEXT PRIMARY KEY, data BLOB NOT NULL);
+CREATE TRIGGER IF NOT EXISTS focus_video_image_cleanup AFTER DELETE ON images BEGIN DELETE FROM focus_video_tail WHERE image_id=OLD.id; DELETE FROM focus_videos WHERE image_id=OLD.id; END;
