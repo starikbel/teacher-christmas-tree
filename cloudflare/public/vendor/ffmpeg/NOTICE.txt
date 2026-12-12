@@ -1,0 +1,3 @@
+FFmpeg.wasm JavaScript wrapper @ffmpeg/ffmpeg 0.12.15: MIT License (LICENSE-FFMPEG-WASM.txt), source https://github.com/ffmpegwasm/ffmpeg.wasm
+FFmpeg.wasm single-thread core @ffmpeg/core 0.12.10: GPL-2.0-or-later (LICENSE-GPL-2.0.txt). Upstream source and build instructions: https://github.com/ffmpegwasm/ffmpeg.wasm/tree/v0.12.10 and https://github.com/ffmpegwasm/ffmpeg.wasm-core
+The unmodified WebAssembly binary is downloaded on demand from the public npm CDN; its integrity is checked against a pinned SHA-384 digest. Uploaded user media is processed locally in the browser and is not sent to the CDN.
