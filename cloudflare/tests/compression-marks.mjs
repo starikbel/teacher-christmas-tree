@@ -1,0 +1,5 @@
+import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
+const html=fs.readFileSync(new URL('../public/index.html',import.meta.url),'utf8');const src=fs.readFileSync(new URL('../src.js',import.meta.url),'utf8');
+let label=html.match(/function compressionLabel\(value\)\{[^}]*\}/)[0],context={};vm.createContext(context);vm.runInContext(label,context);assert.equal(context.compressionLabel(1),'Сжато на сайте');assert.equal(context.compressionLabel(0),'Без внутреннего сжатия');assert.equal(context.compressionLabel(undefined),'Сжатие: неизвестно');
+for(let x of ["'level:'+t.id+':'+i","'focus:'+key","'advent:'+day","form.append('internallyCompressed',uploadFile===file?'0':'1')"])assert.ok(html.includes(x),x);
+assert.match(src,/JOIN media_compress_versions v ON v.key=m.key AND v.version=m.version/);assert.match(src,/compressionMark\(db,versionKey,1,'EXISTS\(SELECT 1 FROM media_compress_gate WHERE token=\?\)'/);console.log('PASS: truthful compressed, original and unknown labels; all video types; version-bound gated marks');
