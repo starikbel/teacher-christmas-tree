@@ -9,3 +9,7 @@ x=await testCase('larger');assert.equal(x.result,false);assert.equal(x.calls.len
 x=await testCase('decline');assert.equal(x.result,false);assert.equal(x.calls.length,1);assert(x.confirmed);
 x=await testCase('fail');assert.equal(x.result,'Видео изменилось');assert.equal(x.calls.length,2);
 console.log('PASS: original preserved on cancel, larger result, rejection and stale upload; replacement requires confirmation');
+for(let [status,body,expected] of [[401,{error:'Нет доступа'},'Сессия администратора'],[404,{error:'Видео не найдено'},'Видео не найдено'],[503,{},'код 503']]){
+ let context={File:NodeFile,FormData,fetch:async()=>({ok:false,status,json:async()=>body}),mockModule:{},confirm:()=>false};vm.createContext(context);vm.runInContext(code,context);await assert.rejects(()=>context.compressStoredVideo('/path',{}),e=>e.message.includes(expected)&&e.message.includes('Исходник сохранён'));
+}
+console.log('PASS: clear login, missing-video and server-error messages without changing the source');
