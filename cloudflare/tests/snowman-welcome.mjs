@@ -32,3 +32,20 @@ function fixture({voice=true}={}){
  let f=fixture();f.ctx.startWelcome();f.els.welcomeSkip.onclick();f.ctx.document.hidden=true;f.events.visibilitychange();assert.equal(f.els.welcomeSkip.disabled,false);assert.equal(f.els.welcomeIntro.hidden,false);f.ctx.document.hidden=false;f.els.welcomeSkip.onclick();assert.equal(f.spoken.length,2);
 }
 console.log('PASS: same model, gesture-triggered speech, curtains, silent fallback, skip and visibility');
+// SVG elements do not reliably reflect an assigned .hidden property as an attribute.
+// Verify that exactly one of the rendered model and fallback is visible.
+{
+ const draw=source.slice(source.indexOf('function drawWelcomeSnowman()'),source.indexOf('function endWelcome()'));
+ function runDraw(fail){
+  let attrs=new Set(),fallback={setAttribute(k){attrs.add(k)},removeAttribute(k){attrs.delete(k)}},canvas={hidden:true,getContext(){return fail?null:{createImageData(w,h){return {data:new Uint8Array(w*h*4)}},putImageData(){}}}};
+  let c={canvas,fallback,Uint8Array,$:s=>s==='#welcomeSnowCanvas'?canvas:fallback,
+   renderer:{getRenderTarget:()=>null,getClearColor:()=>({clone:()=>({})}),getClearAlpha:()=>1,setRenderTarget(){},setClearColor(){},clear(){},render(){},readRenderTargetPixels(){}},
+   THREE:{Color:class{},Scene:class{add(){}},WebGLRenderTarget:class{dispose(){}},OrthographicCamera:class{position={set(){}};lookAt(){}},HemisphereLight:class{},DirectionalLight:class{position={set(){}}}},
+   buildSnowman:()=>({traverse(){}})};
+  vm.createContext(c);vm.runInContext(draw+';drawWelcomeSnowman()',c);
+  return {canvasHidden:canvas.hidden,svgHidden:attrs.has('hidden')};
+ }
+ assert.deepEqual(runDraw(false),{canvasHidden:false,svgHidden:true});
+ assert.deepEqual(runDraw(true),{canvasHidden:true,svgHidden:false});
+ console.log('PASS: exactly one snowman visible on both render and fallback paths');
+}
