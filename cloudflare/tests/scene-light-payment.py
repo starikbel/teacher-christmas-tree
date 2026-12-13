@@ -19,5 +19,10 @@ with tempfile.TemporaryDirectory() as directory:
  assert charge(('s','a',0,0))=='COIN_STALE'
  assert charge(('z','b',1,0))=='ok'
  db=sqlite3.connect(path);assert db.execute('SELECT dark,revision FROM scene_light_state').fetchone()==(1,3);assert db.execute('SELECT SUM(balance) FROM coin_wallets').fetchone()==(399,)
+ # Model server time reaching the five-minute deadline: no recurring writes are needed.
+ expiry=db.execute('SELECT expires FROM scene_light_deadline').fetchone()[0];assert expiry==300000
+ effective=db.execute('SELECT CASE WHEN s.dark=1 AND d.expires>? THEN 1 ELSE 0 END FROM scene_light_state s JOIN scene_light_deadline d ON s.id=d.id',(expiry,)).fetchone()[0];assert effective==0
+ db.commit();db.close();assert charge(('next','a',1,expiry))=='ok'
+ db=sqlite3.connect(path);assert db.execute('SELECT expires FROM scene_light_deadline').fetchone()[0]==expiry+300000
  assert "if(b?.dark!==false)" in src and 'DELETE FROM scene_light_spends' in src
  print('PASS: paid darkening, atomic debit, concurrency, replay, poor wallet, stale epoch, free-on only')
