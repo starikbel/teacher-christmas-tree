@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';import fs from 'node:fs';import vm from 'node:vm';
+const html=fs.readFileSync(new URL('../public/index.html',import.meta.url),'utf8');
+let a=html.indexOf('function showPendingSceneLightNotice()'),b=html.indexOf('function updateSceneLightSwitch()',a);assert(a>0&&b>a);let now=1000,notes=[],timers=[];
+const ctx={sceneLightDark:false,sceneLightEnds:0,sceneLightRevision:-1,sceneLightServerTime:0,sceneLightExpiredRevision:-1,sceneLightMessage:'',sceneLightBusy:false,sceneNoticePending:null,sceneNoticeAnnounced:-1,welcomeState:null,performance:{now:()=>now},document:{hidden:false,addEventListener(){},createElement(){return {setAttribute(){},remove(){}}},body:{append(e){notes.push(e)}}},setTimeout(fn){timers.push(fn)},updateSceneLightSwitch(){}};
+vm.createContext(ctx);vm.runInContext(html.slice(a,b),ctx);
+ctx.applySceneLight({revision:0,dark:0,expires:0},1000);ctx.applySceneLight({revision:1,dark:1,expires:301000},1000);assert.equal(notes.length,1);assert(notes[0].textContent.includes('выключил свет'));
+ctx.applySceneLight({revision:1,dark:1,expires:301000},2000);assert.equal(notes.length,1,'polling must not repeat');ctx.applySceneLight({revision:0,dark:0,expires:0},3000);assert.equal(notes.length,1);
+now=400000;ctx.applySceneLight({revision:2,dark:1,expires:700000},400000);assert.equal(notes.length,2,'new activation announced');
+ctx.welcomeState={};now=800000;ctx.applySceneLight({revision:3,dark:1,expires:1100000},800000);assert.equal(notes.length,2);ctx.welcomeState=null;ctx.showPendingSceneLightNotice();assert.equal(notes.length,3,'notice shown after welcome');
+now=900000;ctx.applySceneLight({revision:4,dark:1,expires:1000000},900000);assert.equal(notes.length,3,'old activation is not announced');
+assert(html.includes("message.textContent=name+' зажигает ёлку! ✨'"));
+console.log('PASS: shared light notice, deduplication, stale-state handling and welcome screen');
