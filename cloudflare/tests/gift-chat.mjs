@@ -12,6 +12,6 @@ context.renderProfileGifts({gift_count:7,gift_types:{tree:2,star:1,gift:1}});
 assert.equal(profile.children[0].textContent,'Подарки: 7');assert.equal(profile.children[1].children.length,3);
 assert(profile.children[1].children.some(e=>e.textContent==='🎁 Подарок × 4'));assert(profile.children[1].children.some(e=>e.textContent==='🎄 Ёлочка × 2'));
 let event={id:'a',name:'Снежный Пингвин',teacher:'Анна Сергеевна',giftType:'tree'};
-context.processGiftEvents([event]);context.processGiftEvents([event]);assert.equal(notices.children.length,1);assert.equal(refreshes,1);assert.equal(notices.children[0].textContent,'Снежный Пингвин подарил преподавателю Анна Сергеевна: 🎄 Ёлочка');
+context.processGiftEvents([event]);context.processGiftEvents([event]);assert.equal(notices.children.length,1);assert.equal(refreshes,1);assert.equal(notices.children[0].textContent,'Снежный Пингвин · подарок для Анна Сергеевна: 🎄 Ёлочка');
 context.renderProfileGifts({gift_count:0,gift_types:{}});assert.equal(profile.children[1].children[0].textContent,'Пока нет');
 console.log('PASS: grouped types and legacy gifts; live notifications and deduplication');
