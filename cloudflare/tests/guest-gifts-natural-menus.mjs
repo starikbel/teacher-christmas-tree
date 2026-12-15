@@ -1,0 +1,16 @@
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const html=readFileSync(new URL('../public/index.html',import.meta.url),'utf8');
+assert.match(html,/import \{mergeGeometries\} from 'three\/addons\/utils\/BufferGeometryUtils\.js'/);
+for(const kind of ['lantern','mitten','crystal','bell','snowglobe'])assert.ok(html.includes("kind==='"+kind+"'"),kind);
+assert.match(html,/new THREE\.ExtrudeGeometry\(sh/);
+assert.match(html,/new THREE\.LatheGeometry\(points/);
+assert.match(html,/new THREE\.OctahedronGeometry\(/);
+assert.doesNotMatch(html,/guestBoxGeometry|guestRibbonGeometry|guestIconGeometry/);
+assert.match(html,/new THREE\.InstancedMesh\(geometry,material,2000\)/);
+assert.match(html,/pickGuestGiftAt\(e\.clientX,e\.clientY\)/);
+assert.match(html,/querySelectorAll\('select:not\(\[multiple\]\)'\)/);
+assert.match(html,/setAttribute\('role','listbox'\)/);
+assert.match(html,/select\.dispatchEvent\(new Event\('change',\{bubbles:true\}\)\)/);
+assert.match(html,/ev\.key==='Escape'/);
+console.log('PASS: distinct instanced gift geometries, scene picking and unified keyboard-accessible dropdowns');
