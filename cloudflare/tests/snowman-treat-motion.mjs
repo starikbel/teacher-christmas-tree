@@ -1,0 +1,8 @@
+import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
+const html=fs.readFileSync(new URL('../public/index.html',import.meta.url),'utf8');
+const kind=html.split('\n').find(x=>x.startsWith('function snowmanTreatMotionKind(')),animate=html.split('\n').find(x=>x.startsWith('function updateSnowmanTreatMotion('));assert(kind&&animate);
+let snowman={group:{rotation:{x:0,y:0,z:0},position:{y:0},children:[{userData:{runSide:1},rotation:{z:0}},{userData:{runSide:-1},rotation:{z:0}}]},treatMotion:null};const ctx={snowman,matchMedia:()=>({matches:false}),Math};vm.createContext(ctx);vm.runInContext(kind+'\n'+animate,ctx);
+assert.equal(new Set(['0','1','2','3'].map(ctx.snowmanTreatMotionKind)).size,4,'four deterministic motion types');
+for(let kind=0;kind<4;kind++){snowman.group.rotation.y=0;snowman.group.rotation.z=0;snowman.group.position.y=0;for(let part of snowman.group.children)part.rotation.z=0;snowman.treatMotion={start:1000,kind};ctx.updateSnowmanTreatMotion(1600);let g=snowman.group;assert.ok(g.position.y!==0||g.rotation.y!==0||g.rotation.z!==0||g.children.some(p=>p.rotation.z!==0),'motion must move snowman');ctx.updateSnowmanTreatMotion(5000);assert.equal(snowman.treatMotion,null,'motion expires');}
+assert.match(html,/pole\.position\.set\(px-dx\/length\*\.22/,'support is behind sign');assert.match(html,/addScaledVector\(right,\.78\+\.18\*travel\)/,'gift icon stays to the side');assert.doesNotMatch(html,/festiveNote\('⛄ '/,'no purchase confirmation above snowman');
+console.log('PASS: four snowman motions, motion expiry, sign support and icon placement; no purchase toast');
