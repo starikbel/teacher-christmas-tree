@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240" role="img" aria-label="Фигурка Айтиландии">
+ <defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#fff6cd"/><stop offset="1" stop-color="#d4ad63"/></linearGradient></defs>
+ <circle cx="100" cy="112" r="91" fill="#f5ecd7" stroke="#d7b676" stroke-width="3"/>
+ <g fill="none" stroke-linecap="round" stroke-width="7"><path stroke="#59a6d1" d="M100 13v20"/><path stroke="#e7af4b" d="M58 28l14 14"/><path stroke="#54ac7a" d="M142 28l-14 14"/><path stroke="#df7187" d="M43 66h19M138 66h19"/></g>
+ <g fill="#fffefa" stroke="#174164" stroke-width="7" stroke-linejoin="round"><circle cx="100" cy="67" r="17"/><rect x="71" y="91" width="58" height="76" rx="5"/><path d="M83 93v71m34-71v71M85 168l4 24h22l4-24"/></g>
+ <ellipse cx="100" cy="208" rx="51" ry="13" fill="#a77e3e"/><ellipse cx="100" cy="204" rx="51" ry="13" fill="url(#g)" stroke="#805d2d" stroke-width="3"/>
+ <text x="100" y="232" text-anchor="middle" fill="#f5dfac" font-family="Arial,sans-serif" font-size="11" font-weight="bold">ГЛАВНЫЙ ПРИЗ</text>
+</svg>
