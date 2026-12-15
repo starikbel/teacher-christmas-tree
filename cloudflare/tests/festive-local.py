@@ -12,7 +12,7 @@ a,b=post('/api/festive',req);assert a==200 and b['balance']==76,(a,b)
 new={**req,'requestId':str(uuid.uuid4())};a,b=post('/api/festive',new);assert a==409 and b['balance']==76,(a,b)
 new={**new,'kind':'wish','choice':0};a,b=post('/api/festive',new);assert a==200 and b['balance']==26,(a,b)
 new={**new,'kind':'treat','requestId':str(uuid.uuid4())};a,b=post('/api/festive',new);assert a==409 and b['balance']==26,(a,b)
-a,b=post('/api/festive',{**new,'kind':'wish','choice':9});assert a==400
+a,b=post('/api/festive',{**new,'kind':'wish','choice':30});assert a==400
 r=requests.get(u+'/api/festive',timeout=20);assert r.status_code==200 and {e['kind'] for e in r.json()['events']}>={'snow','wish'}
 assert all('voter' not in e for e in r.json()['events'])
 v1,w1=wallet();v2,w2=wallet()
