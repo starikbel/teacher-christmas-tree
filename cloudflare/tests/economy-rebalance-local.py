@@ -40,7 +40,7 @@ r=requests.post(u+'/api/login',json={'password':'testpassword'},headers=h);ah={*
 r=requests.post(u+'/api/admin/restore',json=stale,headers=ah,timeout=30);assert r.status_code==200,(r.status_code,r.text[:300]);after=post('/api/coins/wallet',{'voter':v})[1];assert after['balance']==before['balance'] and after['chestRemaining']==0,(before,after)
 print('PASS: 20 concurrent reward attempts, retry, preserved balances, 5 revised prices and free token paths, server-validated mine, safe backup/restore')
 # Falling prizes: exact 30-coin credit, 3/day, and receipt retry outside the window.
-f,wf=wallet();fh=vhash(f);now=int(time.time()*1000);rounds=[int(now//60000)-10000-i for i in range(4)];ids=[str(uuid.uuid4()) for _ in rounds]
+f,wf=wallet();fh=vhash(f);now=int(time.time()*1000);rounds=[int(now//60000)-10000-(uuid.uuid4().int%10000000) for _ in range(4)];ids=[str(uuid.uuid4()) for _ in rounds]
 with sqlite3.connect(paths[0]) as db:
  for n in range(3):db.execute('INSERT INTO coin_falling_prizes(round_id,request_id,voter,epoch,claimed) VALUES(?,?,?,?,?)',(rounds[n],ids[n],fh,wf['epoch'],now))
  try:db.execute('INSERT INTO coin_falling_prizes(round_id,request_id,voter,epoch,claimed) VALUES(?,?,?,?,?)',(rounds[3],ids[3],fh,wf['epoch'],now));raise AssertionError('Fourth falling reward accepted')
