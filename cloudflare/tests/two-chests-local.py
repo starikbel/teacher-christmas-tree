@@ -16,8 +16,8 @@ assert post('/api/coins/chests',{**base,'voter':other})[0]==409
 wins=0;empty=0
 for i in range(400):
  req={**base,'requestId':str(uuid.uuid4()),'choice':i%2};code,d=post('/api/coins/chests',req);assert code==200,(code,d)
- assert d['treasure'] in [-1,0,1] and d['reward']==(500 if d['treasure']==req['choice'] else 0)
- balance+=d['reward'];assert d['balance']==balance;wins+=d['reward']==500;empty+=d['treasure']==-1
+ assert d['reward'] in [0,1,2,5,10,50,100,250,500,1000] and d['treasure']==(req['choice'] if d['reward'] else -1)
+ balance+=d['reward'];assert d['balance']==balance;wins+=d['reward']>0;empty+=d['treasure']==-1
 assert wins>0 and empty>0,(wins,empty)
 assert post('/api/coins/wallet',{'voter':v})[1]['balance']==balance
 # Backup/restore bumps the epoch and old request IDs cannot award again.
