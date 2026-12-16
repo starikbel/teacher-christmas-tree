@@ -17,6 +17,7 @@ with sqlite3.connect(paths[0]) as db:qs=json.loads(db.execute('SELECT questions 
 assert len(qs)==15 and len({x['question'] for x in qs})==15
 rid=q['round'];reqs=[]
 for i,secret in enumerate(qs):
+ now+=2100
  req={**baseq,'action':'answer','round':rid,'position':i,'choice':secret['answer']};reqs.append(req)
  if i in (0,14):
   with concurrent.futures.ThreadPoolExecutor(max_workers=12) as ex:responses=list(ex.map(lambda _:post('/api/daily-quiz',req,now),range(15)))
@@ -31,6 +32,7 @@ assert post('/api/daily-quiz',start,now)[1]['completed']
 other,ow=wallet();o={'voter':other,'epoch':ow['epoch']};c,q=post('/api/daily-quiz',{**o,'action':'start'},now);assert c==200
 with sqlite3.connect(paths[0]) as db:qq=json.loads(db.execute('SELECT questions FROM quiz_daily_rounds WHERE id=?',(q['round'],)).fetchone()[0])
 for i,secret in enumerate(qq):
+ now+=2100
  c,end=post('/api/daily-quiz',{**o,'action':'answer','round':q['round'],'position':i,'choice':(secret['answer']+1)%4 if i==0 else secret['answer']},now);assert c==200,(i,c,end)
 assert end['score']==14 and end['earned']==0 and end['balance']==176,end
 assert post('/api/daily-quiz',{**o,'action':'start'},now)[1]['completed']
