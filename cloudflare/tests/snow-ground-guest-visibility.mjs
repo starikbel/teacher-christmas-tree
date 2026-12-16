@@ -1,0 +1,3 @@
+import {readFileSync} from 'node:fs';import assert from 'node:assert/strict';
+const s=readFileSync(new URL('../public/index.html',import.meta.url),'utf8');
+assert.match(s,/CircleGeometry\(160,96\)/);assert.match(s,/color:0xe1eef3,side:THREE\.DoubleSide,fog:false/);assert.match(s,/controls\.addEventListener\('change',\(\)=>\{let correction=\.20-camera\.position\.y/);assert.match(s,/id="guestGiftsOnGround"/);assert.match(s,/function focusGroundGift\(id\)/);assert.match(s,/target=new THREE\.Vector3\(row\.x,\.55,row\.z\)/);assert.match(s,/button\.onclick=\(\)=>focusGroundGift\(id\)/);assert.match(s,/pickGuestGiftAt\(e\.clientX,e\.clientY\)/);console.log('PASS: persistent snow plane and camera, existing gifts locatable without moving them');
