@@ -1,0 +1,8 @@
+import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
+const html=fs.readFileSync(new URL('../public/index.html',import.meta.url),'utf8');
+assert.match(html,/function startGuestGiftEffect\(row\)\{if\(matchMedia\('\(prefers-reduced-motion: reduce\)'\)\.matches\)return/);
+assert(html.includes('for(let i=0;i<14;i++)'));assert(html.includes('for(let i=0;i<2;i++)'));assert(html.includes('ring.material.dispose()'));assert(html.includes('if(previous&&(!old||old.x!==row.x||old.z!==row.z||old.kind!==row.kind))startGuestGiftEffect(row)'));assert(html.includes('refreshGuestGiftPlacements(true),loadGuestGifts()'));
+// A placement overlapping an older in-flight poll must force a fresh request.
+let source=html.slice(html.indexOf('async function refreshGuestGiftPlacements(force=false)'),html.indexOf('function beginGuestGiftPlacement('));assert(source.startsWith('async function'));
+let resolveFirst,calls=0,rows=[];const first=new Promise(r=>resolveFirst=r),ctx={guestPlacementsBusy:null,fetch:async()=>{calls++;let n=calls;if(n===1)await first;return {ok:true,json:async()=>({placements:[n]})}},drawGuestGiftPlacements:r=>rows.push(r)};vm.createContext(ctx);vm.runInContext(source,ctx);
+let stale=ctx.refreshGuestGiftPlacements(),forced=ctx.refreshGuestGiftPlacements(true);await new Promise(r=>setImmediate(r));assert.equal(calls,1);resolveFirst();await Promise.all([stale,forced]);assert.equal(calls,2);assert.deepEqual(rows,[[1],[2]]);assert.equal(ctx.guestPlacementsBusy,null);console.log('PASS: accessible effect, bounded cleanup, observer animation and forced fresh placement after overlapping poll');
