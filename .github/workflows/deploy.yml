@@ -23,6 +23,7 @@ jobs:
           for test in cloudflare/tests/*.mjs; do node "$test" || exit 1; done
           node --check cloudflare/src.js
           node --check cloudflare/public/visual-modes.js
+          node --check cloudflare/public/holiday-surprises.js
       - name: Install dependencies
         working-directory: cloudflare
         run: npm install --no-audit --no-fund
