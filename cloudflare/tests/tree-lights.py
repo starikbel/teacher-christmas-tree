@@ -5,7 +5,7 @@ s=(Path(__file__).parent.parent/'src.js').read_text(); section=s[s.index('async 
 with tempfile.TemporaryDirectory() as d:
  path=d+'/test.db'; db=sqlite3.connect(path)
  for sql in re.findall(r'db\.prepare\("([^"]+)"\)',section): db.execute(sql)
- db.executemany('INSERT INTO coin_wallets(voter,balance) VALUES(?,?)',[('one',200),('two',200),('poor',99)]);db.commit();db.close()
+ db.executemany('INSERT INTO coin_wallets(voter,balance) VALUES(?,?)',[('one',200),('two',200),('poor',79)]);db.commit();db.close()
  def attempt(id,voter,epoch,created):
   db=sqlite3.connect(path,timeout=10)
   try:
@@ -22,6 +22,6 @@ with tempfile.TemporaryDirectory() as d:
  assert attempt(winner[0],winner[1],1,301001).startswith('UNIQUE constraint failed')
  assert attempt('e','two',1,301001)=='ok'
  db=sqlite3.connect(path);assert db.execute('SELECT count(*) FROM tree_light_events').fetchone()[0]==2
- assert db.execute('SELECT sum(balance) FROM coin_wallets').fetchone()[0]==299
+ assert db.execute('SELECT sum(balance) FROM coin_wallets').fetchone()[0]==319
  assert "DELETE FROM tree_light_events" in s and "serverTime:now" in s
  print('PASS concurrent activation, atomic debit, replay, insufficient funds, stale epoch, expiry, reset hook')
