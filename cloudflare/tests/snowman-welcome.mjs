@@ -14,7 +14,7 @@ function fixture({voice=true}={}){
  let timers=(fn,ms)=>{let id=++seq;queue.set(id,{fn,at:now+ms});return id};
  let speech={cancel(){},resume(){},getVoices(){return [{lang:'ru-RU',localService:true}]},speak(x){spoken.push(x)}};
  let window={speechSynthesis:speech};if(voice)window.SpeechSynthesisUtterance=function(t){this.text=t};else delete window.speechSynthesis;
- let ctx={window,document:doc,sessionStorage:{getItem:()=>null,setItem(){}},performance:{now:()=>now},setTimeout:timers,clearTimeout:id=>queue.delete(id),matchMedia:()=>({matches:false}),controls:{enabled:true,update(){}},screensaver:{active:false},snowman:null,gameActive:false,editing:false,adventPlacing:false,data:[{}],focusTween:null,welcomeState:null,hideHover(){},resetQualitySample(){},nextSnowGreeting:()=> 'Лови мешок чудес!',console,$:q=>els[q.slice(1)],SpeechSynthesisUtterance:window.SpeechSynthesisUtterance};
+ let ctx={window,document:doc,sessionStorage:{getItem:()=>null,setItem(){}},performance:{now:()=>now},setTimeout:timers,clearTimeout:id=>queue.delete(id),matchMedia:()=>({matches:false}),controls:{enabled:true,update(){}},screensaver:{active:false},walkMode:{active:false,stop(){}},snowman:null,gameActive:false,editing:false,adventPlacing:false,data:[{}],focusTween:null,welcomeState:null,hideHover(){},resetQualitySample(){},nextSnowGreeting:()=> 'Лови мешок чудес!',console,$:q=>els[q.slice(1)],SpeechSynthesisUtterance:window.SpeechSynthesisUtterance};
  vm.createContext(ctx);vm.runInContext(source+'\ndrawWelcomeSnowman=()=>{};',ctx);
  function advance(ms){let end=now+ms;while(true){let next=[...queue].filter(([,v])=>v.at<=end).sort((a,b)=>a[1].at-b[1].at)[0];if(!next)break;queue.delete(next[0]);now=next[1].at;next[1].fn()}now=end}
  return {ctx,els,events,spoken,advance};
