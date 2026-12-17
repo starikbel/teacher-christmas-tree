@@ -24,6 +24,7 @@ jobs:
           node --check cloudflare/src.js
           node --check cloudflare/chat-service.js
           node --check cloudflare/chat-filter.js
+          node --check cloudflare/telegram-moderation.js
           node --check cloudflare/public/chat-ui.js
           node --check cloudflare/walk-adventure.js
           node --check cloudflare/tree-mystery.js
