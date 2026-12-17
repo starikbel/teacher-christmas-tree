@@ -22,8 +22,10 @@ jobs:
         run: |
           for test in cloudflare/tests/*.mjs; do node "$test" || exit 1; done
           node --check cloudflare/src.js
+          node --check cloudflare/walk-adventure.js
           node --check cloudflare/tree-mystery.js
           node --check cloudflare/quiz-service.js
+          node --check cloudflare/public/walk-adventure-ui.js
           node --check cloudflare/public/walk-mode.js
           node --check cloudflare/public/visual-modes.js
           node --check cloudflare/public/holiday-surprises.js
