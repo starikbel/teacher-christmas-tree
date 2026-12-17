@@ -6,20 +6,26 @@ export function createWalkMode({THREE,scene,camera,controls,canStart,onStart,onS
  function buildAvatar(){
   const root=new THREE.Group(),body=new THREE.Group();root.add(body);
   const mat=(c,roughness=.85)=>new THREE.MeshStandardMaterial({color:c,roughness});
-  const coat=mat(0x9e2638),sleeve=mat(0xc33e4d),skin=mat(0xf2ba91),hat=mat(0x17634e),trim=mat(0xffeed5),pants=mat(0x263c54),boots=mat(0x392c2b),scarf=mat(0xf1c15c),eye=mat(0x302622),hair=mat(0x573d32),metal=mat(0xd8b272,.5),bag=mat(0x775a46);
+  const coat=mat(0x9e2638),sleeve=mat(0xc33e4d),skin=mat(0xf2ba91),hat=mat(0x17634e),trim=mat(0xffeed5),pants=mat(0x263c54),boots=mat(0x392c2b),scarf=mat(0xf1c15c),eye=mat(0x302622),hair=mat(0x573d32),metal=mat(0xd8b272,.5),bag=mat(0x775a46),bagDark=mat(0x4f392f),rosy=mat(0xe69b90),shine=mat(0xfff8eb),sole=mat(0x241c1b),stitch=mat(0xe5c8a2);
   appearance={coat,sleeve,hat,scarf};
-  const sphere=new THREE.SphereGeometry(1,12,9),box=new THREE.BoxGeometry(1,1,1),capsule=new THREE.CapsuleGeometry(1,1,4,10),ring=new THREE.TorusGeometry(1,.1,6,18);
+  const sphere=new THREE.SphereGeometry(1,20,14),box=new THREE.BoxGeometry(1,1,1),capsule=new THREE.CapsuleGeometry(1,1,6,16),ring=new THREE.TorusGeometry(1,.1,8,24);
   function shape(g,m,x,y,z,sx,sy,sz,parent=body){let a=new THREE.Mesh(g,m);a.position.set(x,y,z);a.scale.set(sx,sy,sz);parent.add(a);return a}
   // Back, coat panels, belt, zipper, pockets and warm collar: readable from behind.
-  shape(capsule,coat,0,.88,0,.26,.35,.22);shape(box,bag,0,.91,-.245,.32,.39,.15);shape(box,metal,0,.91,-.326,.04,.26,.015);
+  shape(capsule,coat,0,.88,0,.26,.35,.22);shape(box,bag,0,.91,-.245,.32,.39,.15);shape(box,bagDark,0,1.04,-.33,.33,.11,.035);shape(box,bag,0,.83,-.333,.23,.14,.04);shape(box,metal,0,.99,-.357,.045,.055,.02);shape(box,bagDark,0,.85,-.36,.16,.012,.01);
+  for(let side of [-1,1]){let strap=shape(box,bagDark,side*.18,1.10,-.17,.045,.26,.035);strap.rotation.z=side*.2;shape(box,stitch,side*.12,.89,-.327,.012,.30,.012)}
   shape(box,coat,0,.62,0,.47,.13,.34);shape(box,scarf,0,.70,.201,.43,.05,.025);
   shape(box,metal,0,.92,.232,.025,.39,.015);for(let y of [.78,.92,1.06])shape(sphere,metal,.045,y,.242,.026,.026,.026);
-  for(let side of [-1,1]){shape(box,sleeve,side*.155,.78,.215,.12,.10,.026);shape(box,scarf,side*.155,.84,.232,.12,.018,.014)}
+  for(let side of [-1,1]){shape(box,sleeve,side*.155,.78,.215,.12,.10,.026);shape(box,scarf,side*.155,.84,.232,.12,.018,.014);shape(box,stitch,side*.24,.66,0,.013,.16,.24)}
   shape(sphere,skin,0,1.42,0,.25,.25,.25);shape(sphere,hair,0,1.49,-.12,.235,.20,.13);
   shape(sphere,hat,0,1.55,0,.258,.185,.258);shape(ring,trim,0,1.49,0,.235,.235,.235).rotation.x=Math.PI/2;
-  shape(sphere,trim,0,1.76,0,.075,.075,.075);shape(ring,scarf,0,1.19,0,.22,.22,.22).rotation.x=Math.PI/2;
+  shape(sphere,trim,0,1.76,0,.075,.075,.075);
+  for(let side of [-1,1]){shape(sphere,trim,side*.047,1.74,.025,.038,.045,.038);shape(box,scarf,side*.10,1.55,.235,.025,.055,.015)}
+  shape(ring,scarf,0,1.19,0,.22,.22,.22).rotation.x=Math.PI/2;
   shape(box,scarf,.13,1.05,.23,.11,.29,.06);shape(box,scarf,.16,.99,-.23,.10,.30,.06);
-  shape(sphere,skin,0,1.38,.245,.045,.045,.06);for(let side of [-1,1]){shape(sphere,eye,side*.09,1.43,.228,.024,.024,.024);shape(sphere,skin,side*.24,1.42,0,.055,.075,.055);let arm=new THREE.Group();arm.position.set(side*.30,1.04,0);body.add(arm);shape(capsule,sleeve,0,-.15,0,.09,.18,.09,arm);shape(ring,trim,0,-.29,0,.095,.095,.095,arm).rotation.x=Math.PI/2;shape(sphere,hat,0,-.34,0,.105,.105,.105,arm);let leg=new THREE.Group();leg.position.set(side*.14,.55,0);body.add(leg);shape(capsule,pants,0,-.19,0,.105,.17,.105,leg);shape(sphere,boots,0,-.39,.07,.13,.115,.18,leg);shape(box,trim,0,-.46,.07,.21,.025,.26,leg);limbs.push({arm,leg,side})}
+  for(let i=-2;i<=2;i++){shape(box,scarf,.13+i*.019,.893,.235,.010,.055,.016);shape(box,scarf,.16+i*.017,.83,-.235,.010,.045,.016)}
+  shape(sphere,skin,0,1.38,.245,.045,.045,.06);
+  const smileGeo=new THREE.TorusGeometry(.06,.007,6,18,Math.PI);let smile=shape(smileGeo,eye,0,1.345,.232,1,1,1);smile.rotation.z=Math.PI;
+  for(let side of [-1,1]){shape(sphere,rosy,side*.155,1.37,.195,.041,.024,.015);shape(sphere,eye,side*.09,1.43,.228,.024,.03,.024);shape(sphere,shine,side*.082,1.442,.249,.007,.009,.006);let brow=shape(box,hair,side*.09,1.478,.226,.055,.010,.010);brow.rotation.z=-side*.12;shape(sphere,hair,side*.18,1.51,.16,.052,.07,.07);shape(sphere,skin,side*.24,1.42,0,.055,.075,.055);let arm=new THREE.Group();arm.position.set(side*.30,1.04,0);body.add(arm);shape(capsule,sleeve,0,-.15,0,.09,.18,.09,arm);shape(ring,trim,0,-.29,0,.095,.095,.095,arm).rotation.x=Math.PI/2;shape(sphere,hat,0,-.34,0,.105,.105,.105,arm);shape(sphere,hat,side*.085,-.33,.04,.047,.06,.05,arm);let leg=new THREE.Group();leg.position.set(side*.14,.55,0);body.add(leg);shape(capsule,pants,0,-.19,0,.105,.17,.105,leg);shape(sphere,boots,0,-.39,.07,.13,.115,.18,leg);shape(box,sole,0,-.475,.07,.245,.035,.31,leg);shape(box,trim,0,-.41,.095,.215,.03,.22,leg);shape(box,metal,0,-.37,.213,.035,.045,.012,leg);for(let y of [-.33,-.37])shape(box,stitch,0,y,.216,.12,.008,.009,leg);limbs.push({arm,leg,side})}
   let shadow=new THREE.Mesh(new THREE.CircleGeometry(.38,18),new THREE.MeshBasicMaterial({color:0x102b22,transparent:true,opacity:.24,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.position.y=.012;root.add(shadow);return root;
  }
  function ensureFeet(){if(feet.length)return;for(let i=0;i<24;i++){let m=new THREE.Mesh(footGeo,new THREE.MeshBasicMaterial({color:0x7293a1,transparent:true,opacity:0,depthWrite:false}));m.rotation.x=-Math.PI/2;m.visible=false;scene.add(m);feet.push({mesh:m,until:0})}}
