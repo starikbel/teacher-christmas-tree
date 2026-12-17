@@ -13,5 +13,5 @@ assert.equal(profile.children[0].textContent,'Подарки: 7');assert.equal(p
 assert(profile.children[1].children.some(e=>e.textContent==='🎁 Подарок × 4'));assert(profile.children[1].children.some(e=>e.textContent==='🎄 Ёлочка × 2'));
 let event={id:'a',name:'Снежный Пингвин',teacher:'Анна Сергеевна',giftType:'tree'};
 context.processGiftEvents([event]);context.processGiftEvents([event]);assert.equal(notices.children.length,1);assert.equal(refreshes,1);assert.equal(notices.children[0].textContent,'Снежный Пингвин · подарок для Анна Сергеевна: 🎄 Ёлочка');
-context.renderProfileGifts({gift_count:0,gift_types:{}});assert.equal(profile.children[1].children[0].textContent,'Пока нет');
+context.renderProfileGifts({gift_count:0,gift_types:{}});assert.equal(profile.children[1].children.length,0);
 console.log('PASS: grouped types and legacy gifts; live notifications and deduplication');
