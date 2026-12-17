@@ -13,6 +13,7 @@
       "/uploads/*"
     ]
   },
+  "triggers": { "crons": ["*/15 * * * *"] },
   "services": [{ "binding": "QUIZ_GENERATOR", "service": "teacher-tree-private-quiz-generator" }],
   "d1_databases": [
     {
