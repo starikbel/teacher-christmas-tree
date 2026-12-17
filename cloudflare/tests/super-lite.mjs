@@ -1,0 +1,5 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';
+const read=x=>fs.readFileSync(new URL('../'+x,import.meta.url),'utf8'),page=read('public/super-lite.html'),js=read('public/super-lite.js'),home=read('public/index.html'),worker=read('src.js'),config=read('wrangler.jsonc');
+for(let x of ['id="participantList"','id="quizOpen"','id="chestOpen"','id="chatOpen"','href="/?full=1"'])assert(page.includes(x),x);
+for(let x of ['treeVoter','treeWelcomePending','treeChestPending','liteVotePending','liteGiftPending','liteQuizPending','/api/teachers','/api/coins/wallet','/api/vote/','/api/gift/','/api/daily-quiz','installChatUI'])assert(js.includes(x),x);
+assert(!/three\.module|WebGLRenderer|GLTFLoader|cdn\.jsdelivr/i.test(page+js));assert(config.includes('"/super-lite"'));assert(config.includes('"/super-lite.html"'));assert(worker.includes("target==='/maintenance'"));assert(worker.includes("'Location':'/super-lite'"));assert(home.includes('href="/super-lite"'));assert(home.includes("localStorage.removeItem('treeSuperLite')"));console.log('PASS: accessible no-WebGL mode, existing wallet identity, safe retries, return and maintenance routing');

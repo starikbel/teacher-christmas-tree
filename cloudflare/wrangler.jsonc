@@ -9,6 +9,8 @@
       "/",
       "/index.html",
       "/manage",
+      "/super-lite",
+      "/super-lite.html",
       "/api/*",
       "/uploads/*"
     ]
