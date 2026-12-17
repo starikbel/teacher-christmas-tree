@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+const html=fs.readFileSync(new URL('../public/index.html',import.meta.url),'utf8');
+const piece=(a,b)=>{let i=html.indexOf(a),j=html.indexOf(b,i);assert(i>=0&&j>i);return html.slice(i,j)};
+let now=1000,requests=0,scheduled=[],listeners={},arrival={hidden:true};
+let ctx={Date:{now:()=>now},console,document:{hidden:false,addEventListener:(k,f)=>listeners[k]=f},window:{addEventListener:(k,f)=>listeners[k]=f},goldenArrival:arrival,goldenData:null,goldenClock:0,goldenDismissedDay:null,goldenStatusPromise:null,goldenRetryTimer:0,goldenRequest:async()=>{requests++},setTimeout:(f,ms)=>{let o={f,ms};scheduled.push(o);return o},clearTimeout:id=>{scheduled=scheduled.filter(x=>x!==id)}};
+vm.createContext(ctx);vm.runInContext(piece('function updateGoldenArrival()', 'function updateGoldenScene()')+piece('async function refreshGolden()', 'function goldenOpen()'),ctx);
+ctx.goldenData={schedule:{start:2000,end:3000,day:'test'},claim:null};ctx.resumeGolden();assert.equal(arrival.hidden,true);await ctx.goldenStatusPromise;
+now=2500;ctx.resumeGolden();assert.equal(arrival.hidden,false);await ctx.goldenStatusPromise;
+ctx.goldenData.claim={kind:'coins'};ctx.resumeGolden();assert.equal(arrival.hidden,true);await ctx.goldenStatusPromise;
+ctx.goldenData.claim=null;ctx.goldenDismissedDay='test';ctx.resumeGolden();assert.equal(arrival.hidden,true);await ctx.goldenStatusPromise;
+ctx.goldenDismissedDay=null;now=3000;ctx.resumeGolden();assert.equal(arrival.hidden,true);await ctx.goldenStatusPromise;
+let n=requests;ctx.document.hidden=true;ctx.resumeGolden();assert.equal(requests,n);
+ctx.document.hidden=false;ctx.goldenRequest=async()=>{requests++;throw Error('offline')};await ctx.refreshGolden();assert.equal(scheduled.at(-1).ms,5000);ctx.goldenRequest=async()=>{requests++};scheduled.at(-1).f();await ctx.goldenStatusPromise;assert.equal(ctx.goldenRetryTimer,0);
+for(let event of ["document.addEventListener('visibilitychange',resumeGolden)","window.addEventListener('pageshow',resumeGolden)","window.addEventListener('focus',resumeGolden)","window.addEventListener('online',resumeGolden)"])assert(html.includes(event),event);
+assert(html.includes("body.action==='status'?new AbortController():null"));assert(html.includes('goldenData?.schedule?.serverTime>d.schedule.serverTime'));
+console.log('PASS: golden crate resume, availability, claim, dismissal, offline retry and lifecycle hooks');
