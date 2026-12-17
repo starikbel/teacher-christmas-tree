@@ -6,7 +6,7 @@ let group=html.slice(html.indexOf('const giftDetails='),html.indexOf('function s
 let chat=html.slice(html.indexOf('const seenGiftEvents='),html.indexOf('function onlineNotice('));
 class Element{constructor(){this.children=[];this.textContent='';this.className='';this.parent=null}append(...nodes){for(let node of nodes){node.parent=this;this.children.push(node)}}replaceChildren(...nodes){this.children=[];this.append(...nodes)}get firstElementChild(){return this.children[0]}remove(){if(this.parent)this.parent.children=this.parent.children.filter(x=>x!==this)}}
 let profile=new Element(),notices=new Element(),refreshes=0;
-let context={document:{createElement:()=>new Element()},$:s=>s==='#profileGifts'?profile:notices,setTimeout(){},selected:{id:1},refresh:()=>{refreshes++;return Promise.resolve()}};
+let context={document:{createElement:()=>new Element()},$:s=>s==='#profileGifts'?profile:notices,setTimeout(){},selected:{id:1},syncProfileGifts:()=>{refreshes++;return Promise.resolve()}};
 vm.createContext(context);vm.runInContext(group+chat,context);
 context.renderProfileGifts({gift_count:7,gift_types:{tree:2,star:1,gift:1}});
 assert.equal(profile.children[0].textContent,'Подарки: 7');assert.equal(profile.children[1].children.length,3);
