@@ -1,7 +1,7 @@
 # Run only against disposable local Worker/D1 state.
 import requests,uuid,time,sqlite3,glob
 u='http://127.0.0.1:8801';h={'Origin':u}
-def send(text):return requests.post(u+'/api/chat',headers=h,json={'voter':'safe-test-'+uuid.uuid4().hex,'action':'send','id':str(uuid.uuid4()),'text':text},timeout=15)
+def send(text):return requests.post(u+'/api/chat',headers=h,json={'voter':'safe-test-'+uuid.uuid4().hex,'action':'send','clientVersion':2,'id':str(uuid.uuid4()),'text':text},timeout=15)
 for text in ['с у к а','п.и.з.д.е.ц','п0рн0','f.u.c.k','пиши в телеграм','пример.рф','+375 29 123-45-67','пришли своё фото']:
  r=send(text);assert r.status_code==400,(text,r.status_code,r.text)
 for text in ['Привет всем! 🎄','С Новым 2027 годом!','Пусть у всех будут подарки!']:

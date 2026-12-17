@@ -1,0 +1,4 @@
+import assert from 'node:assert/strict';import {safeEmojiOnly} from '../chat-service.js';import fs from 'node:fs';
+for(let s of ['😊','❤️ 🎄✨','🐧👍❄️','🎉🎉'])assert(safeEmojiOnly(s),s);
+for(let s of ['', 'привет', '😊 привет', '💩', '🔞', '😈','🖕','👍🏻','1️⃣','😊'.repeat(13)])assert(!safeEmojiOnly(s),s);
+let server=fs.readFileSync(new URL('../chat-service.js',import.meta.url),'utf8'),ui=fs.readFileSync(new URL('../public/chat-ui.js',import.meta.url),'utf8');for(let s of ['premoderation-v1','public_chat_moderation','a.approved=1 OR m.voter=?','pending:!approved','safeEmojiOnly(body)','approved=1 WHERE message_id=?'])assert(server.includes(s),s);for(let s of ['Ожидает проверки взрослым','chat-emojis','Одобрить','только после вашего одобрения'])assert(ui.includes(s),s);console.log('PASS: allowlisted emoji, strict text premoderation, migration and admin approval');
