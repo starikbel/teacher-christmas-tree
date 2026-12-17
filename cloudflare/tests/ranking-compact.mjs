@@ -1,0 +1,5 @@
+import assert from 'node:assert/strict';import fs from 'node:fs';import vm from 'node:vm';
+let h=fs.readFileSync(new URL('../public/index.html',import.meta.url),'utf8'),a=h.indexOf('function formatRankScore('),b=h.indexOf('// Shared dense ranking:',a);assert(a>0&&b>a);let c={};vm.createContext(c);vm.runInContext(h.slice(a,b),c);
+for(let [n,expected] of [[0,'0'],[999,'999'],[1000,'1K'],[1001,'1K'],[1500,'1.5K'],[999999,'999.9K'],[1000000,'1M'],[1500000,'1.5M'],[1000000000,'1B']])assert.equal(c.formatRankScore(n),expected);
+let element={setAttribute(k,v){this[k]=v}};c.setRankCount(element,1234,'♡','голосов');assert.equal(element.textContent,'1.2K ♡');assert.equal(element.title,'1234 голосов');assert.equal(element['aria-label'],'1234 голосов');
+for(let s of ["setRankCount(hits,teacher.hits,'❄','попаданий')","setRankCount(votes,score,'♡','голосов')","setRankCount(count,t.votes,'♡','голосов')","setRankCount(votes,t.votes,'♡','голосов')"])assert(h.includes(s));console.log('PASS: compact score labels, exact accessible values and all rating views');
