@@ -13,6 +13,6 @@ assert.equal(profile.children[0].textContent,'Подарки: 7');assert.equal(p
 assert(profile.children[1].children.some(e=>e.textContent==='🎁 Подарок × 4'));assert(profile.children[1].children.some(e=>e.textContent==='🎄 Ёлочка × 2'));
 let event={id:'a',name:'Снежный Пингвин',teacher:'Анна Сергеевна',giftType:'tree'};
 context.processGiftEvents([event]);context.processGiftEvents([event]);assert.equal(notices.children.length,1);assert.equal(refreshes,1);assert.equal(notices.children[0].textContent,'Снежный Пингвин · подарок для Анна Сергеевна: 🎄 Ёлочка');
-context.renderProfileGifts({gift_count:2,gift_types:{iphone18:2}});assert(profile.children[1].children.some(e=>e.textContent==='📱 Айфон 18 × 2'));context.processGiftEvents([{id:'phone',name:'Гость',teacher:'Анна',giftType:'iphone18'}]);assert(notices.children.some(e=>e.textContent.includes('📱 Айфон 18')));
+context.renderProfileGifts({gift_count:2,gift_types:{iphone18:2}});assert(profile.children[1].children.some(e=>e.textContent==='📱 Apple iPhone 18 Pro Max 1TB × 2'));context.processGiftEvents([{id:'phone',name:'Гость',teacher:'Анна',giftType:'iphone18'}]);assert(notices.children.some(e=>e.textContent.includes('📱 Apple iPhone 18 Pro Max 1TB')));
 context.renderProfileGifts({gift_count:0,gift_types:{}});assert.equal(profile.children[1].children.length,0);
 console.log('PASS: grouped types and legacy gifts; live notifications and deduplication');
